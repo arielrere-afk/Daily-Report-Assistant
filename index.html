@@ -82,8 +82,8 @@ label.l{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
 .addrow select{flex:1;min-width:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:0}
 .chip{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:6px 12px;min-height:38px}
-.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.type{border:1px solid var(--accent);background:var(--surface);color:var(--accent-text);border-radius:8px;min-height:46px;font-weight:600}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.type{border:1px solid var(--accent);background:var(--surface);color:var(--accent-text);border-radius:8px;min-height:41px;font-size:14.4px;font-weight:600}
 .type:active{background:var(--accent);color:var(--accent-ink)}
 .hint{font-size:12px;color:var(--mute);margin:8px 0 0}
 .shake{animation:shake .25s}
@@ -161,6 +161,7 @@ label.l{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
 .sec{margin-top:18px}
 .prow{display:flex;gap:8px;margin-bottom:8px}
 .prow input{flex:1;min-width:0}
+input[type=date]{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:9px 10px;min-height:44px}
 .prow .btn{flex:none}
 
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:50;
@@ -205,18 +206,24 @@ var PERNAME={am:'上午',pm:'下午'};
 var WD=['日','一','二','三','四','五','六'];
 var PLACES_TPE=['中正區','大同區','中山區','松山區','大安區','萬華區','信義區','士林區','北投區','內湖區','南港區','文山區'];
 var PLACES_NTP=['板橋區','三重區','中和區','永和區','新莊區','新店區','土城區','蘆洲區','汐止區','樹林區','鶯歌區','三峽區','淡水區','五股區','泰山區','林口區','八里區','深坑區','石碇區','坪林區','三芝區','石門區','瑞芳區','平溪區','雙溪區','貢寮區','金山區','萬里區','烏來區'];
-var ALLPLACES=['總公司'].concat(PLACES_TPE,PLACES_NTP);
+var PLACES_OTH=['宜蘭','花蓮','台東','基隆'];
+var ALLPLACES=['總公司'].concat(PLACES_TPE,PLACES_NTP,PLACES_OTH);
 var TYPES=[
   {k:'商圈勘查',need:true, purpose:function(s){return s+'商圈勘查'}, result:function(s){return s+'商圈勘查'}},
   {k:'降租洽談',need:true, detail:true, purpose:function(s){return s+'降租洽談'}, result:function(){return ''}},
   {k:'續約洽談',need:true, detail:true, purpose:function(s){return s+'續約洽談'}, result:function(){return ''}},
+  {k:'新約洽談',need:true, detail:true, purpose:function(s){return s+'新約洽談'}, result:function(){return ''}},
   {k:'降租協議書',need:true, purpose:function(s){return s+'降租協議書'}, result:function(s){return '完成並送出'+s+'降租協議書用印'}},
   {k:'降租簽呈',need:true, purpose:function(s){return s+'降租簽呈'}, result:function(s){return '完成並送出'+s+'降租簽呈'}},
   {k:'庶務處理',need:true, detail:true, purpose:function(s){return s+'庶務處理'}, result:function(){return ''}},
   {k:'文書處理',need:false, purpose:function(){return '文書處理'}, result:function(){return '續約資料整理'}},
   {k:'日報進度回饋',need:false, purpose:function(){return '日報進度回饋'}, result:function(){return '日報進度回饋'}},
+  {k:'會議',need:false, detail:true, purpose:function(){return '會議'}, result:function(){return ''}},
+  {k:'休假',need:false, noPlace:true, purpose:function(){return '休假'}, result:function(){return '休假'}},
   {k:'其他',need:false, detail:true, purpose:function(s){return s}, result:function(){return ''}}
 ];
+var HOLIDAYS={"2026-01-01":"開國紀念日","2026-02-15":"小年夜","2026-02-16":"除夕","2026-02-17":"春節","2026-02-18":"春節","2026-02-19":"春節","2026-02-20":"小年夜補假","2026-02-27":"和平紀念日補假","2026-02-28":"和平紀念日","2026-04-03":"兒童節補假","2026-04-04":"兒童節","2026-04-05":"清明節","2026-04-06":"清明節補假","2026-05-01":"勞動節","2026-06-19":"端午節","2026-09-25":"中秋節","2026-09-28":"教師節","2026-10-09":"國慶日補假","2026-10-10":"國慶日","2026-10-25":"光復節","2026-10-26":"光復節補假","2026-12-25":"行憲紀念日","2027-01-01":"開國紀念日","2027-02-04":"小年夜","2027-02-05":"除夕","2027-02-06":"春節","2027-02-07":"春節","2027-02-08":"春節","2027-02-09":"春節補假","2027-02-10":"春節補假","2027-02-28":"和平紀念日","2027-03-01":"和平紀念日補假","2027-04-04":"兒童節","2027-04-05":"清明節","2027-04-06":"兒童節補假","2027-04-30":"勞動節補假","2027-05-01":"勞動節","2027-06-09":"端午節","2027-09-15":"中秋節","2027-09-28":"教師節","2027-10-10":"國慶日","2027-10-11":"國慶日補假","2027-10-25":"光復節","2027-12-24":"行憲紀念日補假","2027-12-25":"行憲紀念日","2027-12-31":"開國紀念日補假","2028-01-01":"開國紀念日"};
+function holidayName(d){return (S.customHolidays&&S.customHolidays[d])||HOLIDAYS[d]||''}
 var PHRASES=[];
 var LEGACY_PHRASES=['已與對方說明，','對方表示','同意每月降租　萬，期間　個月，總降租額　萬','預計下週','後續持續追蹤'];
 
@@ -240,7 +247,7 @@ function storeLabel(raw){
 /* ---------- 資料 ---------- */
 var storageOK=true;
 function norm(o){
-  o=o||{}; o.days=o.days||{}; o.stores=o.stores||{}; o.purposes=o.purposes||[];
+  o=o||{}; o.days=o.days||{}; o.stores=o.stores||{}; o.purposes=o.purposes||[]; o.customHolidays=o.customHolidays||{};
   o.set=Object.assign({lastPlace:'總公司',lastPeriod:'pm',recent:[],exportName:'騰凱'},o.set||{});
   if(o.set.exportName==='庭均')o.set.exportName='騰凱';
   if(!Array.isArray(o.phrases)||JSON.stringify(o.phrases)===JSON.stringify(LEGACY_PHRASES))o.phrases=[];
@@ -270,7 +277,12 @@ var q={store:'',place:S.set.lastPlace||'總公司',manual:false};
 var lastDeleted=null;
 var armed=null;
 
-function makeDefault(){
+function makeDefault(date){
+  var hn=holidayName(date||cur);
+  if(hn) return {yesterday:'',boss:'',tmAm:'',tmPm:'',items:[
+    {id:uid(),p:'am',place:'',purpose:'休假',result:hn},
+    {id:uid(),p:'pm',place:'',purpose:'休假',result:hn}
+  ]};
   return {yesterday:'',boss:'',tmAm:'',tmPm:'',items:[
     {id:uid(),p:'am',place:'總公司',purpose:'文書處理',result:'續約資料整理'},
     {id:uid(),p:'pm',place:'總公司',purpose:'日報進度回饋',result:'日報進度回饋'}
@@ -312,6 +324,7 @@ function placeOptions(sel){
   h+='<optgroup label="總公司">'+opt('總公司')+'</optgroup>';
   h+='<optgroup label="台北市">'+PLACES_TPE.map(opt).join('')+'</optgroup>';
   h+='<optgroup label="新北市">'+PLACES_NTP.map(opt).join('')+'</optgroup>';
+  h+='<optgroup label="其他縣市">'+PLACES_OTH.map(opt).join('')+'</optgroup>';
   if(ALLPLACES.indexOf(sel)<0&&sel) h+='<optgroup label="其他">'+opt(sel)+'</optgroup>';
   return h;
 }
@@ -403,9 +416,9 @@ function render(){
      '<input type="text" id="qStore" placeholder="門市名稱（輸入開頭的字即可選）" autocomplete="off" enterkeyhint="done" value="'+esc(q.store)+'">'+
      '<div class="chips" id="qSug"></div>'+
      '<div class="types">'+TYPES.map(function(t){return '<button class="type" data-act="type" data-k="'+t.k+'">'+t.k+'</button>'}).join('')+'</div>'+
-     '<p class="hint">點事項就新增；沒寫「門市」會自動補上。洽談與庶務新增後會直接開啟填寫效益成果。</p></section>';
+     '<p class="hint">點事項就新增；沒寫「門市」會自動補上。洽談、庶務與會議新增後會直接開啟填寫效益成果。</p></section>';
 
-  h+='<section class="card"><h2>今日行程</h2>'+(plan?'<button class="btn" style="width:100%;margin:0 0 10px" data-act="fillyest">帶入 '+esc(md(plan.date))+' 的明日行程（'+(plan.am.length+plan.pm.length)+' 項）</button>':'')+'<p class="hint" style="margin:-4px 0 10px">按住項目右側的 ⋮⋮ 拖拉，可調整順序，也能直接拖到上午或下午。</p>';
+  h+='<section class="card"><h2>今日行程</h2>'+(holidayName(cur)?'<p class="hint" style="margin:-4px 0 8px">假日：'+esc(holidayName(cur))+'，已自動代入休假。</p>':'')+(plan?'<button class="btn" style="width:100%;margin:0 0 10px" data-act="fillyest">帶入 '+esc(md(plan.date))+' 的明日行程（'+(plan.am.length+plan.pm.length)+' 項）</button>':'')+'<p class="hint" style="margin:-4px 0 10px">按住項目右側的 ⋮⋮ 拖拉，可調整順序，也能直接拖到上午或下午。</p>';
   ['am','pm'].forEach(function(p){
     var list=day.items.filter(function(i){return i.p===p});
     h+='<div class="per"><div class="perh">'+PERNAME[p]+'<span>'+TIME[p]+'</span></div><div class="plist" data-p="'+p+'">'+
@@ -461,13 +474,15 @@ function addItem(k){
     var inp=$('#qStore'); toast('請先輸入門市名稱');
     inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.focus(); return;
   }
-  var it={id:uid(),p:S.set.lastPeriod,place:q.place,purpose:T.purpose(store),result:T.result(store)};
+  var it={id:uid(),p:S.set.lastPeriod,place:T.noPlace?'':q.place,purpose:T.purpose(store),result:T.result(store)};
   var day=rw();
   var lastIdx=-1; day.items.forEach(function(x,i){if(x.p===it.p)lastIdx=i});
   if(lastIdx<0) day.items.push(it); else day.items.splice(lastIdx+1,0,it);
-  if(store){var o=S.stores[store]||{n:0};S.stores[store]={place:q.place,t:Date.now(),n:(o.n||0)+1}}
-  S.set.lastPlace=q.place;q.manual=false;
-  S.set.recent=[q.place].concat((S.set.recent||[]).filter(function(x){return x!==q.place})).slice(0,4);
+  if(store&&(T.need||k==='其他')){var o=S.stores[store]||{n:0};S.stores[store]={place:q.place,t:Date.now(),n:(o.n||0)+1}}
+  if(!T.noPlace){
+    S.set.lastPlace=q.place;q.manual=false;
+    S.set.recent=[q.place].concat((S.set.recent||[]).filter(function(x){return x!==q.place})).slice(0,4);
+  }
   save();
   if(T.detail){editing=it.id}
   render();
@@ -541,7 +556,7 @@ function openPreview(){
 function sw(s){var w=0;for(var i=0;i<s.length;i++)w+=s.charCodeAt(i)>255?3:1.7;return w}
 function lines(t,cap){return String(t||'').split('\n').reduce(function(n,l){return n+Math.max(1,Math.ceil(sw(l)/cap))},0)}
 function addSheet(wb,date){
-  var day=S.days[date];
+  var day=S.days[date]||makeDefault(date);
   var ws=wb.addWorksheet(mmdd(date),{views:[{showGridLines:false}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
   var W=[11.1,13.6,21.1,27.6,90.5];
   W.forEach(function(w,i){ws.getColumn(i+1).width=w});
@@ -616,7 +631,7 @@ function saveFile(filename,buffer){
   });
 }
 function openExport(){
-  var wk=weekDates(cur).filter(function(d){return S.days[d]});
+  var wk=weekDates(cur).filter(function(d){var wd=parse(d).getDay();return S.days[d]||(wd>0&&wd<6&&holidayName(d))});
   if(!wk.length){
     openSheet('<div class="rowhead"><h3 style="margin:0">匯出 Excel</h3><button class="link" data-act="close">關閉</button></div><p>這週還沒有已填寫的日報。先新增項目或填寫內容，再回來匯出。</p>');
     return;
@@ -624,7 +639,7 @@ function openExport(){
   var h='<div class="rowhead"><h3 style="margin:0">匯出 Excel</h3><button class="link" data-act="close">關閉</button></div>'+
     '<p class="hint" style="margin-top:0">本週已填寫的日報，一天一個分頁。取消勾選的日期不會匯出。</p>'+
     wk.map(function(d){
-      var n=S.days[d].items.length;
+      var n=(S.days[d]||makeDefault(d)).items.length;
       return '<label class="check"><input type="checkbox" data-xd="'+d+'" checked><span>'+esc(md(d))+' 週'+wdOf(d)+'　'+n+' 項</span></label>';
     }).join('')+
     '<label class="l">檔名署名</label><input type="text" id="xName" value="'+esc(S.set.exportName||'')+'">'+
@@ -660,6 +675,10 @@ function openMenu(){
     '<div class="sec"><h2>備份與換裝置</h2><p class="hint" style="margin-top:0">複製備份文字，到另一台裝置貼上後按「匯入」。相同日期會以匯入內容為準。</p>'+
     '<textarea id="bak" rows="3" placeholder="貼上備份文字後按匯入"></textarea>'+
     '<div class="acts"><button class="btn grow" data-act="copybak">複製備份</button><button class="btn grow" data-act="impbak">匯入</button></div></div>'+
+    '<div class="sec"><h2>假日（自動代入休假）</h2><p class="hint" style="margin-top:0">已內建 2026～2027 年政府辦公日曆表的國定假日與補假。之後的年度或颱風假，可在這裡自行加入。</p>'+
+    (Object.keys(S.customHolidays).length?'<div class="stores" style="margin-bottom:8px">'+Object.keys(S.customHolidays).sort().map(function(d){return '<div class="srow"><span>'+esc(d)+' '+esc(S.customHolidays[d])+'</span><button class="link" data-act="hdel" data-d="'+esc(d)+'">移除</button></div>'}).join('')+'</div>':'')+
+    '<div class="prow"><input type="date" id="hDate" aria-label="假日日期"><input type="text" id="hName" placeholder="名稱，例如：颱風假" aria-label="假日名稱"></div>'+
+    '<div class="acts"><button class="btn grow" data-act="hadd">加入假日</button></div></div>'+
     '<div class="sec"><h2>常用句型</h2><div class="acts"><button class="btn grow" data-act="phrEdit">編輯常用句型</button></div></div>'+
     '<div class="sec"><h2>清除</h2><div class="acts"><button class="btn danger grow" data-act="clrday">清除這一天</button><button class="btn danger grow" data-act="clrall">清除全部資料</button></div></div>';
   openSheet(h);
@@ -688,6 +707,8 @@ function importBackup(){
     Object.keys(o.days).forEach(function(k){S.days[k]=o.days[k]});
     Object.keys(o.stores||{}).forEach(function(k){S.stores[k]=o.stores[k]});
     (o.purposes||[]).forEach(function(p){if(S.purposes.indexOf(p)<0)S.purposes.push(p)});
+    Object.keys(o.customHolidays||{}).forEach(function(k){S.customHolidays[k]=o.customHolidays[k]});
+    (Array.isArray(o.phrases)?o.phrases:[]).forEach(function(t){if(S.phrases.indexOf(t)<0)S.phrases.push(t)});
     S=norm(S);flush();closeLayer();render();toast('已匯入備份');
   }catch(e){toast('備份文字格式不正確')}
 }
@@ -704,6 +725,11 @@ document.addEventListener('click',function(e){
   switch(a){
     case 'godaily': page='daily';S.set.lastPage='daily';save();editing=null;location.hash='daily';render();window.scrollTo(0,0);break;
     case 'home': page='home';editing=null;closeLayer();location.hash='';render();window.scrollTo(0,0);break;
+    case 'hadd':
+      var hd=($('#hDate').value||''),hn2=($('#hName').value||'').trim()||'假日';
+      if(!hd){toast('請先選擇日期');break}
+      S.customHolidays[hd]=hn2;delete drafts[hd];save();openMenu();render();toast('已加入：'+hd+' '+hn2);break;
+    case 'hdel': var hk=el.getAttribute('data-d');delete S.customHolidays[hk];delete drafts[hk];save();openMenu();render();break;
     case 'phrEdit': openPhr();break;
     case 'phrdel': S.phrases.splice(+el.getAttribute('data-i'),1);phrDirty=true;save();openPhr();break;
     case 'phradd': var nv=($('#phrNew').value||'').trim(); if(!nv){toast('請先輸入句型');break}
