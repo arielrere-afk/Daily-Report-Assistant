@@ -206,8 +206,11 @@ var PERNAME={am:'上午',pm:'下午'};
 var WD=['日','一','二','三','四','五','六'];
 var PLACES_TPE=['中正區','大同區','中山區','松山區','大安區','萬華區','信義區','士林區','北投區','內湖區','南港區','文山區'];
 var PLACES_NTP=['板橋區','三重區','中和區','永和區','新莊區','新店區','土城區','蘆洲區','汐止區','樹林區','鶯歌區','三峽區','淡水區','五股區','泰山區','林口區','八里區','深坑區','石碇區','坪林區','三芝區','石門區','瑞芳區','平溪區','雙溪區','貢寮區','金山區','萬里區','烏來區'];
-var PLACES_OTH=['宜蘭','花蓮','台東','基隆'];
-var ALLPLACES=['總公司'].concat(PLACES_TPE,PLACES_NTP,PLACES_OTH);
+var PLACES_KLU=['基隆仁愛區','基隆信義區','基隆中正區','基隆中山區','基隆安樂區','基隆暖暖區','基隆七堵區'];
+var PLACES_ILA=['宜蘭市','羅東鎮','蘇澳鎮','頭城鎮','礁溪鄉','壯圍鄉','員山鄉','冬山鄉','五結鄉','三星鄉','大同鄉','南澳鄉'];
+var PLACES_HUA=['花蓮市','鳳林鎮','玉里鎮','新城鄉','吉安鄉','壽豐鄉','光復鄉','豐濱鄉','瑞穗鄉','富里鄉','秀林鄉','萬榮鄉','卓溪鄉'];
+var PLACES_TTT=['台東市','成功鎮','關山鎮','卑南鄉','大武鄉','太麻里鄉','東河鄉','長濱鄉','鹿野鄉','池上鄉','綠島鄉','延平鄉','海端鄉','達仁鄉','金峰鄉','蘭嶼鄉'];
+var ALLPLACES=['總公司'].concat(PLACES_TPE,PLACES_NTP,PLACES_KLU,PLACES_ILA,PLACES_HUA,PLACES_TTT);
 var TYPES=[
   {k:'商圈勘查',need:true, purpose:function(s){return s+'商圈勘查'}, result:function(s){return s+'商圈勘查'}},
   {k:'降租洽談',need:true, detail:true, purpose:function(s){return s+'降租洽談'}, result:function(){return ''}},
@@ -324,7 +327,10 @@ function placeOptions(sel){
   h+='<optgroup label="總公司">'+opt('總公司')+'</optgroup>';
   h+='<optgroup label="台北市">'+PLACES_TPE.map(opt).join('')+'</optgroup>';
   h+='<optgroup label="新北市">'+PLACES_NTP.map(opt).join('')+'</optgroup>';
-  h+='<optgroup label="其他縣市">'+PLACES_OTH.map(opt).join('')+'</optgroup>';
+  h+='<optgroup label="基隆市">'+PLACES_KLU.map(opt).join('')+'</optgroup>';
+  h+='<optgroup label="宜蘭縣">'+PLACES_ILA.map(opt).join('')+'</optgroup>';
+  h+='<optgroup label="花蓮縣">'+PLACES_HUA.map(opt).join('')+'</optgroup>';
+  h+='<optgroup label="台東縣">'+PLACES_TTT.map(opt).join('')+'</optgroup>';
   if(ALLPLACES.indexOf(sel)<0&&sel) h+='<optgroup label="其他">'+opt(sel)+'</optgroup>';
   return h;
 }
