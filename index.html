@@ -5,6 +5,14 @@
 <title>日報紀錄</title>
 <meta name="claude:search" content="個人每日工作日報填寫工具。每天用點選方式快速新增行程（地點、門市、事項），補寫洽談重點與明日行程，週五一鍵匯出一天一個分頁的 Excel。素色簡潔、手機優先，資料只存在自己的瀏覽器，也可備份後換裝置匯入。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ef850d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="工作快手">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
   box-sizing:border-box;
@@ -118,7 +126,6 @@ label.l{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
 .hero{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 24px}
 .hero h1{font-size:32px;margin:0;letter-spacing:.06em;line-height:1.2}
 .mwrap{position:relative;flex:none;width:132px;border:0;background:none;padding:0;cursor:pointer;color:inherit}
-.dname{display:block;text-align:center;font-size:13px;color:var(--mute);margin-top:2px;letter-spacing:.12em}
 .hero svg{display:block;width:132px;height:132px;overflow:visible}
 .hero svg .mo{display:none}
 .hero svg.bark .mo{display:inline}
@@ -343,13 +350,13 @@ function itemHTML(it,idx,list){
 
 var MASCOT=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="肉桂"><ellipse cx="64" cy="119" rx="32" ry="5" fill="#000" opacity=".08"/><g class="dogbody"><path d="M92 102 C112 102 118 88 110 76" stroke="#d9954f" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="64" cy="96" rx="27" ry="22" fill="#d9954f"/><ellipse cx="64" cy="101" rx="15" ry="15" fill="#f7e6cc"/><ellipse cx="48" cy="114" rx="10" ry="5.5" fill="#c98542"/><ellipse cx="80" cy="114" rx="10" ry="5.5" fill="#c98542"/><path d="M26 52 C12 34 12 14 19 5 C36 9 50 22 57 38Z" fill="#c98542"/><path d="M102 52 C116 34 116 14 109 5 C92 9 78 22 71 38Z" fill="#c98542"/><path d="M27 40 C21 28 21 18 24 13 C33 16 41 24 46 33Z" fill="#eab9a4"/><path d="M101 40 C107 28 107 18 104 13 C95 16 87 24 82 33Z" fill="#eab9a4"/><ellipse cx="64" cy="58" rx="41" ry="36" fill="#dfa05a"/><ellipse cx="64" cy="71" rx="21" ry="15" fill="#f7e6cc"/><ellipse cx="47" cy="55" rx="5.5" ry="6.5" fill="#2a1c14"/><ellipse cx="81" cy="55" rx="5.5" ry="6.5" fill="#2a1c14"/><circle cx="49" cy="52.5" r="2" fill="#fff"/><circle cx="83" cy="52.5" r="2" fill="#fff"/><ellipse cx="35" cy="70" rx="6" ry="4" fill="#f6a5c8" opacity=".6"/><ellipse cx="93" cy="70" rx="6" ry="4" fill="#f6a5c8" opacity=".6"/><ellipse cx="64" cy="64" rx="6.8" ry="4.7" fill="#1f1a17"/><ellipse cx="62" cy="62.5" rx="2" ry="1.1" fill="#fff" opacity=".7"/><g class="mc"><path d="M64 68.5 V72" stroke="#2a1c14" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M64 72 Q58 79 52 74 M64 72 Q70 79 76 74" stroke="#2a1c14" stroke-width="2.4" stroke-linecap="round" fill="none"/></g><g class="mo"><path d="M54 70 Q64 68 74 70 Q74 88 64 88 Q54 88 54 70Z" fill="#3b1d12"/><ellipse cx="64" cy="83" rx="6" ry="4.5" fill="#f06b8a"/></g><path d="M38 88 Q64 106 90 88" stroke="#a9c9e6" stroke-width="6.5" stroke-linecap="round" fill="none"/><circle cx="68" cy="102" r="7.5" fill="#f4a6bb"/><circle cx="68" cy="102" r="7.5" fill="none" stroke="#e58aa4" stroke-width="1"/><circle cx="66.5" cy="100.5" r="1.8" fill="#fff" opacity=".85"/><g transform="rotate(-12 18 92)"><rect x="3" y="76" width="28" height="34" rx="4" fill="#fff" stroke="#e4d5c3" stroke-width="1.5"/><rect x="3" y="76" width="28" height="9" rx="4" fill="#ef850d"/><path d="M9 95 l4 4 l8 -8" stroke="#72bd59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M9 104 h16" stroke="#e4d5c3" stroke-width="2" stroke-linecap="round"/></g><circle cx="31" cy="100" r="6.5" fill="#d9954f"/><circle cx="100" cy="98" r="6.5" fill="#d9954f"/></g></svg>`;
 var barkT=null,bubT=null;
-function bark(){
+function bark(msg){
   var wr=$('.mwrap'); if(!wr) return;
   var sv=$('svg',wr),bb=$('.bubble',wr);
   var msgs=['汪！','汪汪！','汪汪汪！'];
-  bb.textContent=msgs[Math.floor(Math.random()*msgs.length)];
+  bb.textContent=msg||msgs[Math.floor(Math.random()*msgs.length)];
   sv.classList.remove('bark');void sv.getBoundingClientRect();sv.classList.add('bark');bb.classList.add('on');
-  clearTimeout(bubT);bubT=setTimeout(function(){sv.classList.remove('bark');bb.classList.remove('on')},1400);
+  clearTimeout(bubT);bubT=setTimeout(function(){sv.classList.remove('bark');bb.classList.remove('on')},msg?2200:1400);
 }
 function scheduleBark(first){
   clearTimeout(barkT);
@@ -360,7 +367,7 @@ function scheduleBark(first){
   },first?2500:7000+Math.random()*7000);
 }
 function renderHome(){
-  main.innerHTML='<div class="home"><div class="hero"><h1>工作快手</h1><button class="mwrap" data-act="bark" aria-label="摸摸肉桂"><span class="bubble" aria-hidden="true">汪汪！</span>'+MASCOT+'<span class="dname">肉桂</span></button></div>'+
+  main.innerHTML='<div class="home"><div class="hero"><h1>工作快手</h1><button class="mwrap" data-act="bark" aria-label="摸摸肉桂"><span class="bubble" aria-hidden="true">汪汪！</span>'+MASCOT+'</button></div>'+
     '<button class="entry" data-act="godaily"><b>日報</b><span>填寫今日行程，週五匯出 Excel</span></button>'+
     '<button class="entry soon" data-act="weekly"><b>週報</b><span>建置中</span></button></div>';
   scheduleBark(true);
@@ -702,7 +709,7 @@ document.addEventListener('click',function(e){
     case 'phradd': var nv=($('#phrNew').value||'').trim(); if(!nv){toast('請先輸入句型');break}
       S.phrases.push(nv);phrDirty=true;save();openPhr();break;
     case 'phrreset': arm('phr',el,'再按一次確認全部清除',function(){S.phrases=[];phrDirty=true;save();openPhr()});break;
-    case 'bark': bark();break;
+    case 'bark': bark('我是肉桂 汪！');break;
     case 'weekly': toast('建置中，請耐心等候...');break;
     case 'prev': cur=addDays(cur,-1);editing=null;bossOpen=false;render();break;
     case 'next': cur=addDays(cur,1);editing=null;bossOpen=false;render();break;
